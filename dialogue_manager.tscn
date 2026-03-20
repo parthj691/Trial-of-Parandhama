@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://brcts8p1prtsr"]
+
+[ext_resource type="Script" uid="uid://dgu6gc4xrg3hb" path="res://scripts/canvas_layer.gd" id="1_k6lpl"]
+[ext_resource type="FontFile" uid="uid://by8orhauj5wrc" path="res://assests/Share_Tech_Mono/ShareTechMono-Regular.ttf" id="2_iove5"]
+
+[node name="DialogueManager" type="CanvasLayer" unique_id=1020070070]
+process_mode = 3
+follow_viewport_enabled = true
+script = ExtResource("1_k6lpl")
+
+[node name="TextBackground" type="Panel" parent="." unique_id=822871075]
+custom_minimum_size = Vector2(1280, 720)
+
+[node name="DialogueLabel" type="RichTextLabel" parent="TextBackground" unique_id=1464212305]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 500.0
+offset_right = 1278.0
+offset_bottom = 717.0
+theme_override_colors/default_color = Color(0.4392157, 1, 0.7254902, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.5294118, 0.7607843, 1)
+theme_override_fonts/normal_font = ExtResource("2_iove5")
+theme_override_font_sizes/normal_font_size = 64
+text = "Last minute is the best game that anyone can try and make so thats that
+"
+scroll_active = false
+visible_characters_behavior = 1

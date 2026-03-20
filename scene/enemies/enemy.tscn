@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cp5k3843wt5e6"]
+
+[ext_resource type="Script" uid="uid://dxaumw3t737qb" path="res://scripts/enemy.gd" id="1_mdply"]
+[ext_resource type="Texture2D" uid="uid://bqvw0axeoggc6" path="res://assests/EyeBoss/slime.png" id="2_6rc5d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt4u5"]
+atlas = ExtResource("2_6rc5d")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5d1wl"]
+atlas = ExtResource("2_6rc5d")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pava4"]
+atlas = ExtResource("2_6rc5d")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwfxs"]
+atlas = ExtResource("2_6rc5d")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg0o1"]
+atlas = ExtResource("2_6rc5d")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_writk"]
+atlas = ExtResource("2_6rc5d")
+region = Rect2(160, 128, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgurf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt4u5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5d1wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pava4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwfxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg0o1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_writk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mory4"]
+radius = 13.0
+
+[node name="enemy" type="Sprite2D" unique_id=104291305]
+script = ExtResource("1_mdply")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1268508738]
+show_behind_parent = true
+position = Vector2(-1, 2)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_vgurf")
+autoplay = "default"
+frame_progress = 0.4976533
+
+[node name="hitbox" type="Area2D" parent="." unique_id=2088203569]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1291460226]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_mory4")
+
+[node name="stun" type="Timer" parent="." unique_id=882909661]
+wait_time = 0.1
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="timeout" from="stun" to="." method="_on_stun_timeout"]

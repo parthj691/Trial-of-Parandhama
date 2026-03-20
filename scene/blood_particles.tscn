@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4835fq4qro1b"]
+
+[ext_resource type="Texture2D" uid="uid://fs1ie5u58ihu" path="res://assests/Circle.png" id="1"]
+[ext_resource type="Script" uid="uid://csel2u7b47t2a" path="res://scripts/blood particles.gd" id="2"]
+
+[node name="blood particles" type="CPUParticles2D"]
+z_index = -5
+amount = 15
+texture = ExtResource("1")
+lifetime = 0.2
+explosiveness = 1.0
+spread = 19.0
+initial_velocity_min = 1.0
+initial_velocity_max = 658.0
+scale_amount_min = 0.05
+scale_amount_max = 0.09
+color = Color(0.520153, 0, 0.1359, 1)
+script = ExtResource("2")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dk8begkr8cn1a"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_iskvs"]
+[ext_resource type="Texture2D" uid="uid://gexpdg6qgqn3" path="res://assests/Square.png" id="2_x76on"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6xsw"]
+size = Vector2(24, 24)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_iskvs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.380515, 1, 0.935342, 1)
+position = Vector2(-1.19209e-07, -1.78814e-07)
+scale = Vector2(1.453, 1.5)
+texture = ExtResource("2_x76on")
+
+[node name="reload_speed" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_d6xsw")
+
+[connection signal="timeout" from="reload_speed" to="." method="_on_reload_speed_timeout"]

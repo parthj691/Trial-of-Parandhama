@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dsrp8hd6atctu"]
+
+[ext_resource type="PackedScene" uid="uid://byifskl0jh40u" path="res://scene/texty_things/control.tscn" id="1_7f4ej"]
+
+[node name="ui" type="Node2D" unique_id=570227913]
+process_mode = 3
+z_index = 5
+
+[node name="Control" parent="." unique_id=1975150926 instance=ExtResource("1_7f4ej")]

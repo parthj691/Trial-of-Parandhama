@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dk8begkr8cn1a"]
+
+[ext_resource type="Script" uid="uid://drg84qcvw6up1" path="res://scripts/player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://fpujhgpotqti" path="res://assests/Untitled.png" id="2_hjaqi"]
+[ext_resource type="PackedScene" uid="uid://bsefaohkhqekg" path="res://scene/effects/healthbar.tscn" id="3_fvtld"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6xsw"]
+size = Vector2(23, 28)
+
+[node name="player" type="CharacterBody2D" unique_id=42822479]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=785429563]
+position = Vector2(2, 11.000001)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_hjaqi")
+
+[node name="reload_speed" type="Timer" parent="." unique_id=1979671585]
+wait_time = 0.1
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1526319386]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_d6xsw")
+
+[node name="Healthbar" parent="." unique_id=1731626056 instance=ExtResource("3_fvtld")]
+offset_left = -14.0
+offset_top = 36.0
+offset_right = 6.0
+offset_bottom = 40.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=95507797]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1686614386]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_d6xsw")
+
+[connection signal="timeout" from="reload_speed" to="." method="_on_reload_speed_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

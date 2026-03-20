@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://canvd80m8ic6v"]
+
+[ext_resource type="Script" uid="uid://bfr7i5rdtlc2a" path="res://scripts/main.gd" id="1_f8rpv"]
+[ext_resource type="PackedScene" uid="uid://dk8begkr8cn1a" path="res://scene/player.tscn" id="2_jwjk3"]
+[ext_resource type="Script" uid="uid://4f2ke4oohitq" path="res://scripts/Camera2D.gd" id="4_uearj"]
+[ext_resource type="Shader" uid="uid://cx8kcddd1usp4" path="res://shaders and all that/game.gdshader" id="5_dvh0f"]
+
+[sub_resource type="Environment" id="Environment_17rxn"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.15
+glow_blend_mode = 0
+glow_hdr_threshold = 1.2
+adjustment_enabled = true
+adjustment_brightness = 0.9
+adjustment_contrast = 1.4
+adjustment_saturation = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yq8tf"]
+shader = ExtResource("5_dvh0f")
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+shader_parameter/aberration_amount = 2.0
+shader_parameter/grain_amount = 0.05
+
+[node name="game" type="Node2D" unique_id=1728313163]
+script = ExtResource("1_f8rpv")
+
+[node name="player" parent="." unique_id=827298350 instance=ExtResource("2_jwjk3")]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=606812882]
+environment = SubResource("Environment_17rxn")
+
+[node name="enemy_spawn_timer" type="Timer" parent="." unique_id=629683727]
+wait_time = 1.7999999999999998
+autostart = true
+
+[node name="difficulty_timer" type="Timer" parent="." unique_id=1375349238]
+wait_time = 6.0
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1110261476]
+position = Vector2(640, 360)
+script = ExtResource("4_uearj")
+
+[node name="screen_shake_timer" type="Timer" parent="Camera2D" unique_id=128448089]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1195494043]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=628151460]
+material = SubResource("ShaderMaterial_yq8tf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="timeout" from="enemy_spawn_timer" to="." method="_on_enemy_spawn_timer_timeout"]
+[connection signal="timeout" from="difficulty_timer" to="." method="_on_difficulty_timer_timeout"]
+[connection signal="timeout" from="Camera2D/screen_shake_timer" to="Camera2D" method="_on_screen_shake_timer_timeout"]

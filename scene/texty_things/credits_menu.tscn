@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bbl5eok87ncgi"]
+
+[ext_resource type="Script" uid="uid://mjjfa41aq4lt" path="res://scripts/credits_menu.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://by8orhauj5wrc" path="res://assests/Share_Tech_Mono/ShareTechMono-Regular.ttf" id="2_xv6ar"]
+[ext_resource type="FontFile" uid="uid://c4ifsax4k1rq5" path="res://assests/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_esgak"]
+
+[node name="menu" type="Control" unique_id=2029057525]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1494649165]
+layout_mode = 0
+offset_top = -60.0
+offset_right = 1038.0
+offset_bottom = 551.0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1272508299]
+layout_mode = 2
+alignment = 1
+
+[node name="score" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1159712422]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4392157, 1, 0.7254902, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.5294118, 0.7607843, 1)
+theme_override_fonts/font = ExtResource("2_xv6ar")
+theme_override_font_sizes/font_size = 40
+text = "Plugworld - wave shooter tutorial"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1440870356]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xv6ar")
+theme_override_font_sizes/font_size = 28
+text = "Credits:
+1. Sprites:
+   golem - Kronovi
+   eyeboss - Goncharov_Denis
+   bombs - BDragon1727
+   bullets - Kenney or www.kenney.nl
+2. Music - \"RetroFuture Clean\" Kevin MacLeod (incompetech.com)
+3. FONTS by Jayvee Enaguas - HarvettFox96 - 
+(https://www.dafont.com/pixel-operator.font?l[]=10&l[]=1)
+   Google - ShareTechMono
+4. Plugworld - wave shooter tutorial
+5. Brackeys - Godot tutorial"
+
+[node name="exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1581926472]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_esgak")
+theme_override_font_sizes/font_size = 32
+text = "Retry Game
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://mfk3dntrkhic"]
+
+[ext_resource type="Texture2D" uid="uid://dndnm34yfo1h7" path="res://assests/kenney_simpleSpace/PNG/Retina/meteor_detailedLarge.png" id="1_rqpdy"]
+[ext_resource type="Script" uid="uid://t0akq1tp3t4j" path="res://scripts/bulletx.gd" id="2_rqpdy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4qhqd"]
+radius = 40.55175
+
+[node name="bullet" type="Sprite2D" unique_id=1043584310]
+modulate = Color(0.99999994, 0.2597593, 0.39042816, 1)
+show_behind_parent = true
+position = Vector2(-9.53674e-07, -9.53674e-07)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("1_rqpdy")
+script = ExtResource("2_rqpdy")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1898795219]
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1204471279 groups=["playerdamager"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=985917118]
+position = Vector2(9.5367395e-06, 7.5499192e-06)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("CircleShape2D_4qhqd")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
